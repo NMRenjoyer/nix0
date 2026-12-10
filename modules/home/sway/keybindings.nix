@@ -1,19 +1,31 @@
 { lib, ... }:
 let
   screenshotFile = ''"$(xdg-user-dir PICTURES)/Screenshot-$(date +%Y%m%d-%H%M%S-%N).png"'';
+  numpadCodes = [
+    87 88 89 # 1, 2, 3
+    83 84 85 # 4, 5, 6
+    79 80 81 # 7, 8, 9
+  ];
 
   workspaceBindings = lib.mergeAttrsList (
-    map (
-      workspace:
-      let
-        key = toString (workspace + 9);
-        number = toString workspace;
-      in
-      {
-        "--no-repeat Mod4+${key}" = "workspace number ${number}";
-        "--no-repeat Mod4+Shift+${key}" = "move container to workspace number ${number}";
-      }
-    ) (lib.range 1 10)
+    lib.concatLists (
+      lib.zipListsWith (
+        workspace: numpadCode:
+        let
+          number = toString workspace;
+        in
+        map (
+          code:
+          let
+            key = toString code;
+          in
+          {
+            "--no-repeat Mod4+${key}" = "workspace number ${number}";
+            "--no-repeat Mod4+Shift+${key}" = "move container to workspace number ${number}";
+          }
+        ) [ (workspace + 9) numpadCode ]
+      ) (lib.range 1 9) numpadCodes
+    )
   );
 in
 {
@@ -38,11 +50,12 @@ in
       modes = { };
 
       keycodebindings = workspaceBindings // {
-        "--no-repeat Mod4+28" = "exec foot";
+        "--no-repeat Mod4+36" = "exec foot";
         "--no-repeat Mod4+Mod1+46" = "exec swaylock";
-        "--no-repeat Mod4+56" = "bar mode toggle";
+        "--no-repeat Mod4+56" = "exec qutebrowser";
+        "--no-repeat Mod4+40" = "exec onlyoffice-desktopeditors";
 
-        "--no-repeat Mod4+54" = "kill";
+        "--no-repeat Mod4+24" = "kill";
         "--no-repeat --inhibited Mod4+41" = "fullscreen toggle";
         "--no-repeat Mod4+39" = "split toggle";
         "--no-repeat Mod4+Shift+39" = "split none";

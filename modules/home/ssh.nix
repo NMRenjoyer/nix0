@@ -15,10 +15,6 @@
       };
     };
   };
-    settings."*" = {
-      AddKeysToAgent = "yes";
-    };
-  };
 
   services.ssh-agent.enable = true;
 }
