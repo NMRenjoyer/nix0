@@ -1,0 +1,5 @@
+flake.lock
+.github/*
+docs/*
+README.md
+

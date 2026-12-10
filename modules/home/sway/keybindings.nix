@@ -1,20 +1,6 @@
-{
-  config,
-  lib,
-  osConfig,
-  pkgs,
-  ...
-}:
+{ lib, ... }:
 let
-  colors = config.lib.stylix.colors.withHashtag;
-  xkb = osConfig.services.xserver.xkb;
-
   screenshotFile = ''"$(xdg-user-dir PICTURES)/Screenshot-$(date +%Y%m%d-%H%M%S-%N).png"'';
-
-  windowColors = color: {
-    border = lib.mkForce color;
-    childBorder = lib.mkForce color;
-  };
 
   workspaceBindings = lib.mergeAttrsList (
     map (
@@ -31,27 +17,8 @@ let
   );
 in
 {
-  home.packages = with pkgs; [
-    brightnessctl
-    grim
-    playerctl
-    slurp
-    wl-clipboard
-  ];
-
-  programs.bash.profileExtra = ''
-    if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" = "1" ]; then
-      exec systemd-cat --identifier=sway sway
-    fi
-  '';
-
   wayland.windowManager.sway = {
-    enable = true;
-    package = osConfig.programs.sway.package;
-
     extraConfig = ''
-      swaybg_command -
-
       mode "resize" {
         bindcode 43 resize shrink width 10 px
         bindcode 44 resize grow height 10 px
@@ -69,37 +36,6 @@ in
     config = {
       modifier = "Mod4";
       modes = { };
-
-      focus = {
-        newWindow = "urgent";
-        wrapping = "yes";
-      };
-
-      window = {
-        border = 1;
-        titlebar = false;
-        hideEdgeBorders = "smart";
-      };
-
-      floating = {
-        border = 1;
-        titlebar = false;
-      };
-
-      colors = {
-        focused = windowColors colors.base05;
-        focusedInactive = windowColors colors.base00;
-        unfocused = windowColors colors.base00;
-      };
-
-      input = {
-        "type:keyboard" = {
-          xkb_layout = xkb.layout;
-        }
-        // lib.optionalAttrs (xkb.variant != "") { xkb_variant = xkb.variant; };
-
-        "type:touchpad".tap = "enabled";
-      };
 
       keycodebindings = workspaceBindings // {
         "--no-repeat Mod4+28" = "exec foot";

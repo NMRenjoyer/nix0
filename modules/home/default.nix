@@ -9,10 +9,7 @@
     ./neovim.nix
     ./qutebrowser.nix
     ./ssh.nix
-    ./sway.nix
-    ./swayidle.nix
-    ./swaybar.nix
-    ./swaylock.nix
+    ./sway
     ./xdg.nix
 
     ./packages.nix
