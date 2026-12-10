@@ -1,20 +1,14 @@
-{ settings, ... }:
-{
+{settings, ...}: {
   imports = [
-    ../modules/core
-    ./battery.nix
+    ./hardware-configuration.nix
+    ../../modules/core
     ./boot.nix
-    ./disko.nix
-    ./facter.nix
-    ./intel.nix
-    ./nvidia.nix
-    ./preservation.nix
   ];
 
   networking.hostName = settings.hostName;
 
   home-manager = {
-    extraSpecialArgs = { inherit settings; };
+    extraSpecialArgs = {inherit settings;};
 
     useGlobalPkgs = true;
     useUserPackages = true;

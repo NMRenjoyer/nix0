@@ -4,10 +4,11 @@
     ./bash.nix
     ./console.nix
     ./documentation.nix
-    ./gpu-passthrough.nix
     ./localisation.nix
     ./networking.nix
     ./nix.nix
+    ./nvidia.nix
+    ./print.nix
     ./stylix.nix
     ./sway.nix
     ./users.nix

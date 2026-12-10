@@ -1,9 +1,8 @@
 {
-  "installDisk": "/dev/disk/by-id/REPLACE-ME",
   "allowDiscards": false,
-  "username": "user",
-  "hostName": "nixos",
-  "timeZone": "UTC",
+  "username": "dcreetz",
+  "hostName": "laptop",
+  "timeZone": "America/Chicago",
   "locale": "en_US.UTF-8",
   "xkbLayout": "us",
   "xkbVariant": "",
@@ -20,20 +19,20 @@
     }
   },
   "nvidia": {
-    "enable": false,
-    "branch": "stable",
-    "open": null,
+    "enable": true,
+    "branch": "legacy_580",
+    "open": false,
     "forceVaapiDriver": false,
     "powerManagement": {
-      "enable": false,
+      "enable": true,
       "finegrained": false
     },
     "prime": {
-      "intelBusId": "",
+      "intelBusId": "PCI:0:2:0",
       "amdgpuBusId": "",
-      "nvidiaBusId": "",
+      "nvidiaBusId": "PCI:1:0:0",
       "offload": {
-        "enable": false
+        "enable": true
       }
     }
   },

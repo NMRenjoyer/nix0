@@ -1,50 +1,62 @@
-{ pkgs, ... }:
 {
-  stylix = {
-    enable = true;
-    polarity = "dark";
+  config,
+  lib,
+  pkgs,
+  settings,
+  ...
+}: let
+  cfg = settings.stylix or {};
+in {
+  options.theme = lib.mkOption {
+    type = lib.types.attrs;
+    default = {
+      rounding = 20;
+      bar-height = 36;
+      gaps-in = 8;
+      gaps-out = 8 * 2;
+      active-opacity = 0.96;
+      inactive-opacity = 0.92;
+      blur = false;
+      border-size = 2;
+      animation-speed = "very-fast"; # "very-fast" | "fast" | "medium" | "slow"
+    };
+    description = "Theme configuration options";
+  };
 
-    fonts = {
-      monospace = {
-        package = pkgs.jetbrains-mono;
-        name = "JetBrains Mono";
+  config = lib.mkIf (cfg.enable or true) {
+    stylix = {
+      enable = true;
+      polarity = cfg.polarity or "light";
+      base16Scheme = cfg.base16Scheme or ./shaymin.yaml;
+      image = cfg.image or ./bg.jpg;
+
+      cursor = {
+        name = "BreezeX-RosePine-Linux";
+        package = pkgs.rose-pine-cursor;
+        size = 20;
       };
 
-      sansSerif = {
-        package = pkgs.inter;
-        name = "Inter";
-      };
-
-      serif = {
-        package = pkgs.liberation_ttf;
-        name = "Liberation Serif";
-      };
-
-      sizes = {
-        applications = 10;
-        terminal = 10;
+      fonts = {
+        monospace = {
+          package = pkgs.maple-mono.NF;
+          name = "Maple Mono NF";
+        };
+        sansSerif = {
+          package = pkgs.rubik;
+          name = "Rubik";
+        };
+        serif = config.stylix.fonts.sansSerif;
+        emoji = {
+          package = pkgs.noto-fonts-color-emoji;
+          name = "Noto Color Emoji";
+        };
+        sizes = {
+          applications = 13;
+          desktop = 13;
+          popups = 13;
+          terminal = 13;
+        };
       };
     };
-
-    base16Scheme = {
-      base00 = "000000";
-      base01 = "080808";
-      base02 = "1C1C1C";
-      base03 = "707070";
-      base04 = "909090";
-      base05 = "C8C8C8";
-      base06 = "E0E0E0";
-      base07 = "FFFFFF";
-      base08 = "F7768E";
-      base09 = "FF9E64";
-      base0A = "E0AF68";
-      base0B = "9ECE6A";
-      base0C = "449DAB";
-      base0D = "7AA2F7";
-      base0E = "AD8EE6";
-      base0F = "B59064";
-    };
-
-    targets.gtksourceview.enable = false;
   };
 }

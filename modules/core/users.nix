@@ -3,20 +3,19 @@
   lib,
   settings,
   ...
-}:
-{
+}: {
   users = {
-    mutableUsers = false;
+    mutableUsers = true;
 
     users.${settings.username} = {
       isNormalUser = true;
-      hashedPasswordFile = "/persist/passwords/${settings.username}";
 
-      extraGroups = [
-        "networkmanager"
-        "wheel"
-      ]
-      ++ lib.optional config.virtualisation.libvirtd.enable "libvirtd";
+      extraGroups =
+        [
+          "networkmanager"
+          "wheel"
+        ]
+        ++ lib.optional config.virtualisation.libvirtd.enable "libvirtd";
     };
   };
 }
