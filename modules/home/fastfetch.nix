@@ -10,8 +10,8 @@ in
       logo = {
         source = "nixos_old_small";
         color = {
-          "1" = colors.base0B;
-          "2" = colors.base0B;
+          "1" = "38;2;114;222;238"; # #72deee (sky cyan)
+          "2" = "38;2;255;158;199"; # #FF7EB6 (pastel pink)
         };
 
         padding = {

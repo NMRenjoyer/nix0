@@ -1,3 +1,11 @@
 {
-  programs.bash.enable = true;
+  programs.bash = {
+    enable = true;
+
+    initExtra = ''
+      if [[ $- == *i* ]]; then
+        fastfetch
+      fi
+    '';
+  };
 }
