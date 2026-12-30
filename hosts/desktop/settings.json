@@ -1,0 +1,50 @@
+{
+  "allowDiscards": false,
+  "username": "dcreetz",
+  "hostName": "desktop",
+  "timeZone": "America/Chicago",
+  "locale": "en_US.UTF-8",
+  "xkbLayout": "us",
+  "xkbVariant": "",
+  "git": {
+    "name": "NMRenjoyer",
+    "email": "dcreetz@proton.me"
+  },
+  "battery": {
+    "generic": {
+      "enable": false
+    },
+    "acerWmi": {
+      "enable": false
+    }
+  },
+  "nvidia": {
+    "enable": false,
+    "branch": "legacy_580",
+    "open": false,
+    "forceVaapiDriver": false,
+    "powerManagement": {
+      "enable": true,
+      "finegrained": false
+    },
+    "prime": {
+      "intelBusId": "PCI:0:2:0",
+      "amdgpuBusId": "",
+      "nvidiaBusId": "PCI:1:0:0",
+      "offload": {
+        "enable": true
+      }
+    }
+  },
+  "virtualisation": {
+    "enable": false,
+    "gpuPassthrough": {
+      "enable": false,
+      "pciAddresses": [],
+      "lookingGlass": {
+        "enable": false,
+        "memoryMiB": 64
+      }
+    }
+  }
+}

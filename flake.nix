@@ -42,12 +42,11 @@
         system = "x86_64-linux";
         hostPath = ./hosts/laptop;
       };
-      /*
       desktop = mkHost {
         system = "x86_64-linux";
         hostPath = ./hosts/desktop;
       };
-
+      /*
       sbc = mkHost {
         system = "aarch64-linux";
         hostPath = ./hosts/sbc;

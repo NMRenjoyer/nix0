@@ -2,6 +2,7 @@
   imports = [
     ./hardware-configuration.nix
     ../../modules/core
+    ../../modules/core/nvidia.nix
     ./boot.nix
   ];
 
