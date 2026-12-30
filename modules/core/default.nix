@@ -7,6 +7,7 @@
     ./localisation.nix
     ./networking.nix
     ./nix.nix
+    ./portal.nix
     ./print.nix
     ./stylix.nix
     ./sway.nix

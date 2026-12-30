@@ -53,6 +53,7 @@ in
         "--no-repeat Mod4+36" = "exec foot";
         "--no-repeat Mod4+Mod1+46" = "exec swaylock";
         "--no-repeat Mod4+56" = "exec qutebrowser";
+        "--no-repeat Mod4+65" = "exec fuzzel";
         "--no-repeat Mod4+40" = "exec onlyoffice-desktopeditors";
 
         "--no-repeat Mod4+24" = "kill";
