@@ -4,6 +4,7 @@
     kernelParams = [
       "quiet"
       "udev.log_level=3"
+      "amdgpu.runpm=0"
     ];
 
     loader = {

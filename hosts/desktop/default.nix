@@ -3,6 +3,7 @@
     ./hardware-configuration.nix
     ../../modules/core
     ../../modules/core/amd-graphics.nix
+    ../../modules/core/steam.nix
     ./boot.nix
   ];
 

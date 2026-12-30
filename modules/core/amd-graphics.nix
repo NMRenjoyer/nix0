@@ -3,8 +3,7 @@
     enable = true;
     extraPackages = with pkgs; [
       rocmPackages.clr.icd
-      libvdpau-va-gl
-      libva-vdpau-driver
     ];
   };
+  boot.initrd.kernelModules = [ "amdgpu" ];
 }
