@@ -2,8 +2,10 @@
   imports = [
     ./bash.nix
     ./btop.nix
+    ./concord.nix
     ./fastfetch.nix
     ./foot.nix
+    ./fuzzel.nix
     ./git.nix
     ./lf
     ./neovim.nix
