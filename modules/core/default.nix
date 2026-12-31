@@ -4,6 +4,7 @@
     ./bash.nix
     ./console.nix
     ./documentation.nix
+    ./keyring.nix
     ./localisation.nix
     ./networking.nix
     ./nix.nix

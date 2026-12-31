@@ -8,6 +8,7 @@
     ./fuzzel.nix
     ./git.nix
     ./lf
+    ./mako.nix
     ./neovim.nix
     ./onlyoffice.nix
     ./qutebrowser.nix
