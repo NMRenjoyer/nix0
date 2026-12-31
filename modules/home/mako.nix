@@ -12,10 +12,6 @@ services.mako = {
     padding = "12";
     border-size = 2;
     border-radius = 6;
-    font = "sans-serif 10";
-    background-color = "#1e1e2e";
-    text-color = "#cdd6f4";
-    border-color = "#89b4fa";
 
     # Keep urgent notifications on screen until dismissed
     # (mako uses "high" for FreeDesktop critical urgency)

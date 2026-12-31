@@ -55,12 +55,15 @@ in
         "--no-repeat Mod4+56" = "exec qutebrowser";
         "--no-repeat Mod4+65" = "exec fuzzel";
         "--no-repeat Mod4+40" = "exec onlyoffice-desktopeditors";
+        "Mod4+r" = "exec makoctl dismiss";
+        "Mod4+Shift+r" = "exec makoctl dismiss -a";
+        "Mod4+Ctrl+r" = "exec makoctl restore";
 
         "--no-repeat Mod4+24" = "kill";
         "--no-repeat --inhibited Mod4+41" = "fullscreen toggle";
         "--no-repeat Mod4+39" = "split toggle";
         "--no-repeat Mod4+Shift+39" = "split none";
-        "--no-repeat Mod4+27" = ''mode "resize"'';
+        "--no-repeat Mod4+52" = ''mode "resize"'';
 
         "--no-repeat Mod4+43" = "focus left";
         "--no-repeat Mod4+44" = "focus down";
